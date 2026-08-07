@@ -1,4 +1,4 @@
-package com.teammates.mallakhambindia.data.RequestModel
+package com.teammates.mallakhambindia.data.requestModel
 
 data class LoginRequestModel(
     val email: String,

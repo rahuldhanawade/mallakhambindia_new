@@ -277,7 +277,7 @@ fun FooterSection() {
             color = colorResource(id = R.color.black)
         )
         Text(
-            text = currentYear.toString(),
+            text = "2022 - $currentYear",
             fontSize = 12.sp,
             fontFamily = DefaultFont,
             color = colorResource(id = R.color.colorAccent)

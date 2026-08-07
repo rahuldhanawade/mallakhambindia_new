@@ -1,9 +1,9 @@
 package com.teammates.mallakhambindia.data
 
-import com.teammates.mallakhambindia.data.RequestModel.LoginRequestModel
-import com.teammates.mallakhambindia.data.ResponseModel.LocationDataList
-import com.teammates.mallakhambindia.data.ResponseModel.UserDetailsResponse
-import com.teammates.mallakhambindia.data.ResponseModel.UserLoginData
+import com.teammates.mallakhambindia.data.requestModel.LoginRequestModel
+import com.teammates.mallakhambindia.data.responseModel.LocationDataList
+import com.teammates.mallakhambindia.data.responseModel.UserDetailsResponse
+import com.teammates.mallakhambindia.data.responseModel.UserLoginData
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST

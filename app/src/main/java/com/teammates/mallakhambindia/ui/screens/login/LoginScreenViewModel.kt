@@ -1,14 +1,13 @@
 package com.teammates.mallakhambindia.ui.screens.login
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
-import com.teammates.mallakhambindia.data.RequestModel.LoginRequestModel
+import com.teammates.mallakhambindia.data.requestModel.LoginRequestModel
 import com.teammates.mallakhambindia.data.Resource
-import com.teammates.mallakhambindia.data.ResponseModel.UserDetailsResponse
+import com.teammates.mallakhambindia.data.responseModel.UserDetailsResponse
 import com.teammates.mallakhambindia.repository.MainRepository
 import com.teammates.mallakhambindia.utils.MyValidator
 import com.teammates.mallakhambindia.utils.SharedPreferencesHelper

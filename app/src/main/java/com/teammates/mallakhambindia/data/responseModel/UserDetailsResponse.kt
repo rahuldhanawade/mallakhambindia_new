@@ -1,4 +1,4 @@
-package com.teammates.mallakhambindia.data.ResponseModel
+package com.teammates.mallakhambindia.data.responseModel
 
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable

@@ -1,8 +1,7 @@
 package com.teammates.mallakhambindia.repository
 
 import com.teammates.mallakhambindia.data.ApiService
-import com.teammates.mallakhambindia.data.RequestModel.LoginRequestModel
-import com.teammates.mallakhambindia.data.ResponseModel.LocationDataList
+import com.teammates.mallakhambindia.data.requestModel.LoginRequestModel
 import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 

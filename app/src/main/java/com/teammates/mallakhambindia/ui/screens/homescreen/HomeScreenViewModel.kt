@@ -1,9 +1,8 @@
 package com.teammates.mallakhambindia.ui.screens.homescreen
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.google.gson.Gson
-import com.teammates.mallakhambindia.data.ResponseModel.UserDetailsResponse
+import com.teammates.mallakhambindia.data.responseModel.UserDetailsResponse
 import com.teammates.mallakhambindia.repository.MainRepository
 import com.teammates.mallakhambindia.utils.SharedPreferencesHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
