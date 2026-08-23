@@ -17,8 +17,10 @@ import com.teammates.mallakhambindia.R
 
 @Preview
 @Composable
-fun SplashScreen(navController: NavController? = null, viewModel: SplashScreenViewModel = hiltViewModel()) {
-
+fun SplashScreen(
+    navController: NavController? = null,
+    viewModel: SplashScreenViewModel = hiltViewModel()
+) {
     navController?.let { viewModel.navigateAfterDelay(it) }
 
     Box(

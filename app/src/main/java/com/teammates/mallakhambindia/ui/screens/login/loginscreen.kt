@@ -1,7 +1,6 @@
 package com.teammates.mallakhambindia.ui.screens.login
 
 import android.os.Build
-import com.teammates.mallakhambindia.R
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,10 +36,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.teammates.mallakhambindia.R
 import com.teammates.mallakhambindia.data.Resource
-import com.teammates.mallakhambindia.ui.components.LoadingDialog
 import java.util.Calendar
-
 
 val DefaultFont = FontFamily(Font(R.font.calibri_regular))
 
@@ -50,16 +48,17 @@ val currentYear: Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     Calendar.getInstance().get(Calendar.YEAR)
 }
 
-
 @Preview
 @Composable
-fun LoginScreen(navController: NavController? = null, viewModel: LoginScreenViewModel = hiltViewModel()) {
-
+fun LoginScreen(
+    navController: NavController? = null,
+    viewModel: LoginScreenViewModel = hiltViewModel()
+) {
     val navigateToHome by viewModel.navigateToHome.observeAsState(false)
 
     LaunchedEffect(navigateToHome) {
         if (navigateToHome) {
-            navController?.navigate("homescreen"){
+            navController?.navigate("homescreen") {
                 popUpTo("loginscreen") { inclusive = true }
             }
             viewModel.resetNavigation()
@@ -250,7 +249,7 @@ fun LoginButton(viewModel: LoginScreenViewModel) {
             )
             .padding(10.dp)
             .clickable(enabled = isLoginEnabled) { viewModel.onLogin() },
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         Text(
             text = "Login",
@@ -261,7 +260,6 @@ fun LoginButton(viewModel: LoginScreenViewModel) {
     }
 }
 
-
 @Composable
 fun FooterSection() {
     Row(
@@ -269,7 +267,11 @@ fun FooterSection() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Box(modifier = Modifier.weight(1f).height(1.dp).background(colorResource(id = R.color.colorPrimaryDark)))
+        Box(
+            modifier = Modifier.weight(1f).height(1.dp).background(
+                colorResource(id = R.color.colorPrimaryDark)
+            )
+        )
         Text(
             text = "\u00A9 Copyright by ",
             fontSize = 12.sp,
@@ -288,6 +290,10 @@ fun FooterSection() {
             fontFamily = DefaultFont,
             color = colorResource(id = R.color.black)
         )
-        Box(modifier = Modifier.weight(1f).height(1.dp).background(colorResource(id = R.color.colorPrimaryDark)))
+        Box(
+            modifier = Modifier.weight(1f).height(1.dp).background(
+                colorResource(id = R.color.colorPrimaryDark)
+            )
+        )
     }
 }

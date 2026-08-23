@@ -4,10 +4,10 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class LocationDataList (
+data class LocationDataList(
 
-    @SerializedName("success" ) var success : Boolean?          = null,
-    @SerializedName("message" ) var message : String?           = null,
-    @SerializedName("data"    ) var data    : ArrayList<String> = arrayListOf()
+    @SerializedName("success") var success: Boolean? = null,
+    @SerializedName("message") var message: String? = null,
+    @SerializedName("data") var data: ArrayList<String> = arrayListOf()
 
 )

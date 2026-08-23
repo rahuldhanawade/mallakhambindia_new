@@ -19,5 +19,4 @@ interface ApiService {
 
     @GET("get_user")
     suspend fun getUserDetails(@Query("token") token: String): UserDetailsResponse
-
 }

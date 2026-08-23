@@ -5,17 +5,17 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
-import com.teammates.mallakhambindia.data.requestModel.LoginRequestModel
 import com.teammates.mallakhambindia.data.Resource
+import com.teammates.mallakhambindia.data.requestModel.LoginRequestModel
 import com.teammates.mallakhambindia.data.responseModel.UserDetailsResponse
 import com.teammates.mallakhambindia.repository.MainRepository
 import com.teammates.mallakhambindia.utils.MyValidator
 import com.teammates.mallakhambindia.utils.SharedPreferencesHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class LoginScreenViewModel @Inject constructor(
@@ -63,7 +63,6 @@ class LoginScreenViewModel @Inject constructor(
         fetchLocations()
     }
 
-
     fun resetNavigation() {
         _navigateToHome.value = false
     }
@@ -87,8 +86,8 @@ class LoginScreenViewModel @Inject constructor(
 
     private fun validateForm() {
         _isLoginEnabled.value = _isEmailValid.value &&
-                _isPasswordValid.value &&
-                _selectedLocation.value != "Select Location"
+            _isPasswordValid.value &&
+            _selectedLocation.value != "Select Location"
     }
 
     private fun fetchLocations() {
@@ -127,7 +126,7 @@ class LoginScreenViewModel @Inject constructor(
         }
     }
 
-    fun getUserDetails(token: String) {
+    private fun getUserDetails(token: String) {
         viewModelScope.launch {
             mainRepository.getUserDetails(token)
                 .flowOn(Dispatchers.IO)
@@ -145,17 +144,16 @@ class LoginScreenViewModel @Inject constructor(
         }
     }
 
-
     fun onLogin() {
         if (isValidate()) {
 //            Log.d(TAG, "onLogin: "+email.value+password.value+selectedLocation.value)
-            login(email.value, password.value,selectedLocation.value)
+            login(email.value, password.value, selectedLocation.value)
         }
     }
 
     private fun isValidate(): Boolean {
         return _isEmailValid.value &&
-                _isPasswordValid.value &&
-                _selectedLocation.value != "Select Location"
+            _isPasswordValid.value &&
+            _selectedLocation.value != "Select Location"
     }
 }

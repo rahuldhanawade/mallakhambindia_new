@@ -23,10 +23,8 @@ import com.teammates.mallakhambindia.R
 import com.teammates.mallakhambindia.ui.screens.login.DefaultFont
 import com.teammates.mallakhambindia.ui.screens.login.LoginScreenViewModel
 
-
 @Composable
 fun CustomTextField(hint: String, icon: Int, string: String, viewModel: LoginScreenViewModel) {
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -36,17 +34,17 @@ fun CustomTextField(hint: String, icon: Int, string: String, viewModel: LoginScr
     ) {
         Box(
             contentAlignment = Alignment.Center
-        ){
+        ) {
             Image(
                 painter = painterResource(id = icon),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp)
-                    .padding(3.dp),
+                    .padding(3.dp)
             )
         }
         Box(
             modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.CenterStart,
+            contentAlignment = Alignment.CenterStart
         ) {
             if (string.isEmpty()) {
                 Text(text = hint, fontSize = 14.sp, color = Color.Gray)
@@ -54,9 +52,9 @@ fun CustomTextField(hint: String, icon: Int, string: String, viewModel: LoginScr
             OutlinedTextField(
                 value = string,
                 textStyle = TextStyle(
-                    fontFamily = DefaultFont,
+                    fontFamily = DefaultFont
 
-                    ),
+                ),
                 onValueChange = {
                     viewModel.onEmailChange(it)
                 },

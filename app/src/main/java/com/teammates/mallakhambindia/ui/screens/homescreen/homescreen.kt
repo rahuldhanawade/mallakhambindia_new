@@ -1,24 +1,20 @@
 package com.teammates.mallakhambindia.ui.screens.homescreen
 
-
-import com.teammates.mallakhambindia.R
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.DrawerValue
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.outlined.ExitToApp
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material3.Button
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.typography
@@ -38,18 +34,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.teammates.mallakhambindia.R
 import com.teammates.myapplication.ui.theme.primaryTextColor
 import com.teammates.myapplication.ui.theme.white
 import kotlinx.coroutines.launch
@@ -57,7 +54,6 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavHostController, viewModel: HomeScreenViewModel = hiltViewModel()) {
-
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
     val sheetState = rememberModalBottomSheetState()
@@ -70,7 +66,7 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeScreenViewModel 
                 CompetitionBanner(viewModel)
                 NavigationDrawerItem(
                     label = { Text("About Us") },
-                    icon =  {
+                    icon = {
                         Icon(
                             imageVector = Icons.Outlined.Info,
                             contentDescription = "about us",
@@ -78,11 +74,13 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeScreenViewModel 
                         )
                     },
                     selected = false,
-                    onClick = { /* Handle click */ }
+                    onClick = {
+                        // Handle click
+                    }
                 )
                 NavigationDrawerItem(
                     label = { Text("Log Out") },
-                    icon =  {
+                    icon = {
                         Icon(
                             imageVector = Icons.Outlined.ExitToApp,
                             contentDescription = "about us",
@@ -91,13 +89,13 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeScreenViewModel 
                     },
                     selected = false,
                     onClick = {
-                            viewModel.logout()
+                        viewModel.logout()
                     }
                 )
             }
         },
         drawerState = drawerState
-    ){
+    ) {
         Scaffold(
             topBar = {
                 TopAppBar(
@@ -139,13 +137,13 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeScreenViewModel 
                     )
                 }
             }
-        ){padding ->
+        ) { padding ->
             Box(
                 modifier = Modifier.padding(padding)
                     .background(Color.Black),
-                contentAlignment = Alignment.TopStart,
-            ){
-                Column{
+                contentAlignment = Alignment.TopStart
+            ) {
+                Column {
                     HomeRadioGroup()
                     ListOfTeams()
                 }
@@ -217,10 +215,9 @@ fun CompetitionBanner(viewModel: HomeScreenViewModel) {
 
 @Composable
 fun CustomRadioGroup() {
-
     val options = listOf(
         "In Complete",
-        "Completed",
+        "Completed"
     )
 
     var selectedOption by remember { mutableStateOf("") }
@@ -229,14 +226,14 @@ fun CustomRadioGroup() {
     }
 
     Row(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize()
     ) {
         options.forEach { text ->
             Column(
                 modifier = Modifier
                     .padding(
-                        all = 8.dp,
-                    ),
+                        all = 8.dp
+                    )
             ) {
                 Text(
                     text = text,
@@ -245,8 +242,8 @@ fun CustomRadioGroup() {
                     modifier = Modifier
                         .clip(
                             shape = RoundedCornerShape(
-                                size = 12.dp,
-                            ),
+                                size = 12.dp
+                            )
                         )
                         .clickable {
                             onSelectionChange(text)
@@ -260,8 +257,8 @@ fun CustomRadioGroup() {
                         )
                         .padding(
                             vertical = 12.dp,
-                            horizontal = 16.dp,
-                        ),
+                            horizontal = 16.dp
+                        )
                 )
             }
         }
@@ -270,7 +267,6 @@ fun CustomRadioGroup() {
 
 @Composable
 fun HomeRadioGroup() {
-
     val incomp = "In Complete"
     val comp = "Completed"
 
@@ -280,12 +276,12 @@ fun HomeRadioGroup() {
     }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth()
     ) {
         Box(
             modifier = Modifier.weight(1f)
                 .padding(5.dp)
-        ){
+        ) {
             Text(
                 text = incomp,
                 style = typography.bodySmall,
@@ -293,8 +289,8 @@ fun HomeRadioGroup() {
                 modifier = Modifier
                     .clip(
                         shape = RoundedCornerShape(
-                            size = 12.dp,
-                        ),
+                            size = 12.dp
+                        )
                     )
                     .clickable {
                         onSelectionChange(incomp)
@@ -308,13 +304,13 @@ fun HomeRadioGroup() {
                     )
                     .padding(16.dp)
                     .fillMaxWidth(),
-                textAlign = TextAlign.Center,
+                textAlign = TextAlign.Center
             )
         }
         Box(
             modifier = Modifier.weight(1f)
                 .padding(5.dp)
-        ){
+        ) {
             Text(
                 text = comp,
                 style = typography.bodySmall,
@@ -322,8 +318,8 @@ fun HomeRadioGroup() {
                 modifier = Modifier
                     .clip(
                         shape = RoundedCornerShape(
-                            size = 12.dp,
-                        ),
+                            size = 12.dp
+                        )
                     )
                     .clickable {
                         onSelectionChange(comp)
@@ -337,7 +333,7 @@ fun HomeRadioGroup() {
                     )
                     .padding(16.dp)
                     .fillMaxWidth(),
-                textAlign = TextAlign.Center,
+                textAlign = TextAlign.Center
             )
         }
     }
@@ -349,8 +345,8 @@ fun ListOfTeams() {
         modifier = Modifier.fillMaxSize()
             .background(Color.White)
             .padding(top = 5.dp)
-            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)),
-    ){
+            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+    ) {
         Text(
             text = "HomeScreen",
             style = typography.bodySmall,
@@ -358,7 +354,7 @@ fun ListOfTeams() {
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center
         )
     }
 }

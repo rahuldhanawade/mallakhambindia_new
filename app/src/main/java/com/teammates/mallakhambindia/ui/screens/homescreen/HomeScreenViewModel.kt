@@ -16,14 +16,13 @@ class HomeScreenViewModel @Inject constructor(
 
     val TAG = "HomeScreenViewModel"
 
-    val userDetailsResponse =  sharedPreferencesHelper.getString("userDetails")
+    val userDetailsResponse = sharedPreferencesHelper.getString("userDetails")
 
     val gson = Gson()
 
     val judgeData = gson.fromJson(userDetailsResponse, UserDetailsResponse::class.java)
 
-    fun logout(){
+    fun logout() {
         sharedPreferencesHelper.clear()
     }
-
 }

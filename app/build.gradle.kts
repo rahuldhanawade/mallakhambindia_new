@@ -4,17 +4,18 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.ktlint)
     alias(libs.plugins.serialization)
 }
 
 android {
     namespace = "com.teammates.mallakhambindia"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.teammates.mallakhambindia"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -37,7 +38,9 @@ android {
     kotlinOptions {
         jvmTarget = "11"
         freeCompilerArgs += "-P"
-        freeCompilerArgs += "plugin:androidx.compose.compiler.plugins.kotlin:suppressKotlinVersionCompatibilityCheck=true"
+        freeCompilerArgs += "plugin:androidx" +
+            ".compose.compiler.plugins.kotlin:" +
+            "suppressKotlinVersionCompatibilityCheck=true"
     }
     buildFeatures {
         compose = true
@@ -76,5 +79,27 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.coil.compose)
     implementation(libs.serialization.json)
+}
 
+ktlint {
+    // Treat project as Android project for ktlint rules
+    android.set(true)
+    // Show formatter output in console
+    outputToConsole.set(true)
+    // Fail the build on violations (set to true to only report)
+    ignoreFailures.set(false)
+    // Enable experimental rules if desired
+    enableExperimentalRules.set(true)
+    // Disable specific rules that are too strict for this project or not desired
+    disabledRules.set(
+        setOf("no-wildcard-imports", "filename", "max-line-length", "comment-on-same-line")
+    )
+    reporters {
+        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.PLAIN)
+        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.CHECKSTYLE)
+    }
+    filter {
+        exclude("**/build/**")
+        exclude("**/generated/**")
+    }
 }
