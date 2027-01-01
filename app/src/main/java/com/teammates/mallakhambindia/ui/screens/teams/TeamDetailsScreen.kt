@@ -121,7 +121,7 @@ fun TeamDetailsScreen(
                     )
                 }
                 else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    items(state.players, key = { it.playerId }) { player -> PlayerCard(player) }
+                    items(state.players) { player -> PlayerCard(player) }
                 }
             }
         }

@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 
 data class TeamDetailsUiState(
     val players: List<TeamPlayerData> = emptyList(),
@@ -30,12 +31,14 @@ class TeamDetailsViewModel @Inject constructor(
     private val preferences: SharedPreferencesHelper,
     private val repository: MainRepository
 ) : ViewModel() {
+    private var loadJob: Job? = null
     private val _state = MutableStateFlow(TeamDetailsUiState())
     val state: StateFlow<TeamDetailsUiState> = _state.asStateFlow()
 
     fun load(teamId: String) {
+        loadJob?.cancel()
         _state.value = _state.value.copy(isLoading = true, error = null)
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             repository.getTeamPlayers(
                 token = preferences.getString("token"),
                 judgeId = preferences.getString("user_id"),
