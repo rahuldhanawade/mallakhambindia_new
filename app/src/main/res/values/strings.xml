@@ -1,3 +1,66 @@
 <resources>
-    <string name="app_name">MallakhambIndia</string>
+    <string name="app_name">Mallakhamb India</string>
+
+    <string name="welcome_title">Welcome...</string>
+    <string name="menu_content_description">Menu</string>
+    <string name="show_team_list">Show Team List</string>
+    <string name="judge_name_label">Judge Name :</string>
+    <string name="type_label">Type :</string>
+    <string name="gender_label">Gender :</string>
+    <string name="age_group_label">Age Group :</string>
+    <string name="location_label">Location :</string>
+    <string name="competition_type">Competition Type</string>
+    <string name="element_label">Element</string>
+    <string name="max_label">Max</string>
+    <string name="marks_label">Marks</string>
+
+    <string name="team_list_title">Team List</string>
+    <string name="team_search_hint">Search teams</string>
+    <string name="back_content_description">Back</string>
+    <string name="no_data_found">No data found</string>
+    <string name="team_age_group_label">Age group :</string>
+    <string name="team_name_label">Team Name :</string>
+    <string name="contact_number_label">Contact No :</string>
+    <string name="view_team">View</string>
+    <string name="tap_to_retry">Tap to retry</string>
+
+    <string name="refresh_players_content_description">Refresh players</string>
+    <string name="total_player_label">Total Player</string>
+    <string name="player_age_format">Age : %1$s</string>
+    <string name="player_name_label">Player Name :</string>
+    <string name="senior_judge_score_label">Sr. Judge Score :</string>
+    <string name="judge_one_score_label">Judge 1 Score :</string>
+    <string name="judge_two_score_label">Judge 2 Score :</string>
+    <string name="judge_three_score_label">Judge 3 Score :</string>
+    <string name="judge_four_score_label">Judge 4 Score :</string>
+    <string name="empty_value">—</string>
+
+    <string name="version_format">Version: v%1$s</string>
+    <string name="drawer_competition_logo_description">Competition Logo</string>
+    <string name="drawer_competition_title">Bhausaheb Ranade Navodit Mallakhamb Competition</string>
+    <string name="drawer_home">Home</string>
+    <string name="drawer_about_us">About Us</string>
+    <string name="drawer_logout">Log Out</string>
+
+    <string name="login_header">Presented By Bhausaheb Ranade Navodit Mallakhamb </string>
+    <string name="logo_content_description">Logo</string>
+    <string name="username_hint">User Name *</string>
+    <string name="user_icon_content_description">User Icon</string>
+    <string name="invalid_user_id">Please enter a valid User ID</string>
+    <string name="password_hint">Password *</string>
+    <string name="password_icon_content_description">Password Icon</string>
+    <string name="toggle_password_visibility_content_description">Toggle password visibility</string>
+    <string name="invalid_password">Please enter a valid Password</string>
+    <string name="login_button">Login</string>
+    <string name="copyright_prefix">@Copyright by </string>
+    <string name="copyright_year_range">2022 - %1$d</string>
+    <string name="copyright_suffix"> Mallakhamb India.</string>
+
+    <string name="login_failed_generic">Sorry for the inconvenience, please try again later.</string>
+    <string name="network_or_server_error">Network or server error</string>
+    <string name="user_details_fetch_failed">Failed to fetch user details</string>
+    <string name="login_successful">Login Successful</string>
+    <string name="unexpected_response">Unexpected response, please try again.</string>
+    <string name="team_list_load_failed">Unable to load teams</string>
+    <string name="players_load_failed">Unable to load players</string>
 </resources>

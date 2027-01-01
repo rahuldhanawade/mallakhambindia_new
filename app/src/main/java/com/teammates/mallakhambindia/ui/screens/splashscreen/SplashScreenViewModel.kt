@@ -2,29 +2,48 @@ package com.teammates.mallakhambindia.ui.screens.splashscreen
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.NavController
 import com.teammates.mallakhambindia.utils.SharedPreferencesHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
+
+sealed class SplashNavigationEvent {
+    object NavigateToHome : SplashNavigationEvent()
+    object NavigateToLogin : SplashNavigationEvent()
+    object ExitApp : SplashNavigationEvent()
+}
 
 @HiltViewModel
 class SplashScreenViewModel @Inject constructor(
     private val sharedPreferencesHelper: SharedPreferencesHelper
 ) : ViewModel() {
 
-    fun navigateAfterDelay(navController: NavController) {
+    private val _navigationEvent = MutableSharedFlow<SplashNavigationEvent>()
+    val navigationEvent = _navigationEvent.asSharedFlow()
+
+    fun startSplashTimer() {
         viewModelScope.launch {
-            delay(3000) // 3 seconds delay
-            if (sharedPreferencesHelper.getBoolean("is_logged_in")) {
-                navController.navigate("homescreen") {
-                    popUpTo("splashScreen") { inclusive = true }
-                }
+            // Total duration: 5 seconds (matching 5000ms in Handler postDelayed)
+            delay(5000)
+
+            val isAppActive = sharedPreferencesHelper.getString("is_app_active")
+            val userId = sharedPreferencesHelper.getString("user_id")
+            val isLoggedIn = sharedPreferencesHelper.getBoolean("is_logged_in")
+            val token = sharedPreferencesHelper.getString("token")
+
+            val isUserLoggedIn = isLoggedIn ||
+                (userId.isNotBlank() && !userId.equals("undefined", ignoreCase = true)) ||
+                token.isNotBlank()
+
+            if ("true".equals(isAppActive, ignoreCase = true)) {
+                _navigationEvent.emit(SplashNavigationEvent.ExitApp)
+            } else if (isUserLoggedIn) {
+                _navigationEvent.emit(SplashNavigationEvent.NavigateToHome)
             } else {
-                navController.navigate("loginScreen") {
-                    popUpTo("splashScreen") { inclusive = true }
-                }
+                _navigationEvent.emit(SplashNavigationEvent.NavigateToLogin)
             }
         }
     }

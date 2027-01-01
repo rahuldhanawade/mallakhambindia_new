@@ -2,4 +2,8 @@
 <resources>
 
     <style name="Theme.MallakhambIndia" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.MallakhambIndia.Starting" parent="Theme.MallakhambIndia">
+        <item name="android:windowBackground">@color/colorPrimaryDark</item>
+    </style>
 </resources>

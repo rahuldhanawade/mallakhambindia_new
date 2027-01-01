@@ -1,16 +1,13 @@
 package com.teammates.mallakhambindia.data.responseModel
 
 import com.google.gson.annotations.SerializedName
-import kotlinx.serialization.Serializable
 
-@Serializable
 data class UserDetailsResponse(
 
     @SerializedName("judge") var judge: Judge? = Judge()
 
 )
 
-@Serializable
 data class Judge(
 
     @SerializedName("id") var id: Int? = null,

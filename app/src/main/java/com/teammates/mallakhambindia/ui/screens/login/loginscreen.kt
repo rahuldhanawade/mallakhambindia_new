@@ -1,17 +1,18 @@
 package com.teammates.mallakhambindia.ui.screens.login
 
 import android.os.Build
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -26,18 +27,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.teammates.mallakhambindia.R
-import com.teammates.mallakhambindia.data.Resource
+import com.teammates.mallakhambindia.navigation.Destinations
+import com.teammates.mallakhambindia.ui.components.LoadingDialog
 import java.util.Calendar
 
 val DefaultFont = FontFamily(Font(R.font.calibri_regular))
@@ -54,14 +60,30 @@ fun LoginScreen(
     navController: NavController? = null,
     viewModel: LoginScreenViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
     val navigateToHome by viewModel.navigateToHome.observeAsState(false)
+    val isLoading by viewModel.isLoading.collectAsState()
 
     LaunchedEffect(navigateToHome) {
         if (navigateToHome) {
-            navController?.navigate("homescreen") {
-                popUpTo("loginscreen") { inclusive = true }
+            navController?.navigate(Destinations.HomeScreen.route) {
+                popUpTo(Destinations.LoginScreen.route) { inclusive = true }
             }
             viewModel.resetNavigation()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.toastMessage.collect { message ->
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val versionName = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "1.0.0"
+        } catch (_: Exception) {
+            "1.0.0"
         }
     }
 
@@ -70,14 +92,16 @@ fun LoginScreen(
             .fillMaxSize()
             .background(colorResource(id = R.color.login_bk_color))
     ) {
+        LoadingDialog(showDialog = isLoading)
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Top
         ) {
-//            LoadingDialog(viewModel.showDialog)
             HeaderSection()
             Spacer(modifier = Modifier.height(20.dp))
             LoginCard(viewModel)
@@ -85,6 +109,13 @@ fun LoginScreen(
             LoginButton(viewModel)
             Spacer(modifier = Modifier.height(30.dp))
             FooterSection()
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = stringResource(R.string.version_format, versionName),
+                fontSize = 14.sp,
+                fontFamily = DefaultFont,
+                color = colorResource(R.color.black)
+            )
         }
     }
 }
@@ -92,24 +123,24 @@ fun LoginScreen(
 @Composable
 fun HeaderSection() {
     Row(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Bhausaheb Ranade Navodit Mallakhamb Competition $currentYear",
+            text = stringResource(R.string.login_header),
             fontSize = 23.sp,
+            fontWeight = FontWeight.Bold,
             fontFamily = DefaultFont,
             color = colorResource(R.color.black),
             modifier = Modifier.weight(1f)
         )
         Image(
             painter = painterResource(id = R.drawable.logo),
-            contentDescription = "Logo",
+            contentDescription = stringResource(R.string.logo_content_description),
             modifier = Modifier
                 .weight(1f)
-                .size(200.dp)
+                .height(200.dp)
                 .padding(20.dp)
         )
     }
@@ -121,14 +152,16 @@ fun LoginCard(viewModel: LoginScreenViewModel) {
     val password by viewModel.password.collectAsState()
     val isEmailValid by viewModel.isEmailValid.collectAsState()
     val isPasswordValid by viewModel.isPasswordValid.collectAsState()
-    val locationData by viewModel.locationListData.collectAsState()
+
+    var passwordVisible by remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 3.dp, vertical = 20.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        shape = RoundedCornerShape(10.dp)
     ) {
         Column(
             modifier = Modifier
@@ -139,31 +172,21 @@ fun LoginCard(viewModel: LoginScreenViewModel) {
             OutlinedTextField(
                 value = email,
                 onValueChange = { viewModel.onEmailChange(it) },
-                label = { Text("Username") },
+                label = { Text(stringResource(R.string.username_hint), fontFamily = DefaultFont) },
+                leadingIcon = {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_man_user),
+                        contentDescription = stringResource(R.string.user_icon_content_description),
+                        modifier = Modifier.size(20.dp)
+                    )
+                },
                 isError = !isEmailValid,
+                singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
             if (!isEmailValid) {
                 Text(
-                    text = "Invalid email address",
-                    color = Color.Red,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            OutlinedTextField(
-                value = password,
-                onValueChange = { viewModel.onPasswordChange(it) },
-                label = { Text("Password") },
-                visualTransformation = PasswordVisualTransformation(),
-                isError = !isPasswordValid,
-                modifier = Modifier.fillMaxWidth()
-            )
-            if (!isPasswordValid) {
-                Text(
-                    text = "Password must be at least 6 characters and contain both letters and numbers.",
+                    text = stringResource(R.string.invalid_user_id),
                     color = Color.Red,
                     style = MaterialTheme.typography.bodySmall
                 )
@@ -171,62 +194,42 @@ fun LoginCard(viewModel: LoginScreenViewModel) {
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            when (locationData) {
-                is Resource.Loading -> Text("Loading locations...")
-                is Resource.Success -> {
-                    viewModel.showDialog = false
-                    val locations = (locationData as Resource.Success<List<String>>).data
-                    LocationSpinner(locations, viewModel)
-                }
-                is Resource.Error -> Text("Error: ${(locationData as Resource.Error).message}")
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun LocationSpinner(locations: List<String>, viewModel: LoginScreenViewModel) {
-    var expanded by remember { mutableStateOf(false) }
-    val selectedLocation by viewModel.selectedLocation.collectAsState()
-    val isValid = selectedLocation != "Select Location"
-
-    Box(modifier = Modifier.padding(top = 5.dp)) {
-        Column {
-            ExposedDropdownMenuBox(
-                expanded = expanded,
-                onExpandedChange = { expanded = it }
-            ) {
-                OutlinedTextField(
-                    value = selectedLocation,
-                    onValueChange = {},
-                    readOnly = true,
-                    isError = !isValid,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .menuAnchor(),
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+            OutlinedTextField(
+                value = password,
+                onValueChange = { viewModel.onPasswordChange(it) },
+                label = { Text(stringResource(R.string.password_hint), fontFamily = DefaultFont) },
+                leadingIcon = {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_lock_outline),
+                        contentDescription = stringResource(
+                            R.string.password_icon_content_description
+                        ),
+                        modifier = Modifier.size(20.dp)
+                    )
+                },
+                trailingIcon = {
+                    val icon = if (passwordVisible) {
+                        R.drawable.ic_lock_outline
+                    } else {
+                        R.drawable.ic_lock_outline
                     }
-                )
-                ExposedDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { expanded = false }
-                ) {
-                    locations.forEach { option ->
-                        DropdownMenuItem(
-                            text = { Text(option, fontFamily = DefaultFont) },
-                            onClick = {
-                                viewModel.onLocationSelected(option)
-                                expanded = false
-                            }
+                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        Icon(
+                            painter = painterResource(id = icon),
+                            contentDescription = stringResource(
+                                R.string.toggle_password_visibility_content_description
+                            )
                         )
                     }
-                }
-            }
-            if (!isValid) {
+                },
+                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                isError = !isPasswordValid,
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            if (!isPasswordValid) {
                 Text(
-                    text = "Please select a valid location",
+                    text = stringResource(R.string.invalid_password),
                     color = Color.Red,
                     style = MaterialTheme.typography.bodySmall
                 )
@@ -244,7 +247,7 @@ fun LoginButton(viewModel: LoginScreenViewModel) {
             .width(182.dp)
             .height(40.dp)
             .background(
-                color = if (isLoginEnabled) Color(0xFFFF6600) else Color.Gray,
+                color = if (isLoginEnabled) colorResource(id = R.color.colorAccent) else Color.Gray,
                 shape = RoundedCornerShape(26.dp)
             )
             .padding(10.dp)
@@ -252,7 +255,7 @@ fun LoginButton(viewModel: LoginScreenViewModel) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "Login",
+            text = stringResource(R.string.login_button),
             fontSize = 16.sp,
             fontFamily = DefaultFont,
             color = Color.White
@@ -268,30 +271,36 @@ fun FooterSection() {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Box(
-            modifier = Modifier.weight(1f).height(1.dp).background(
+            modifier = Modifier.weight(3f).height(1.dp).background(
                 colorResource(id = R.color.colorPrimaryDark)
             )
         )
-        Text(
-            text = "\u00A9 Copyright by ",
-            fontSize = 12.sp,
-            fontFamily = DefaultFont,
-            color = colorResource(id = R.color.black)
-        )
-        Text(
-            text = "2022 - $currentYear",
-            fontSize = 12.sp,
-            fontFamily = DefaultFont,
-            color = colorResource(id = R.color.colorAccent)
-        )
-        Text(
-            text = " Mallakhamb India.",
-            fontSize = 12.sp,
-            fontFamily = DefaultFont,
-            color = colorResource(id = R.color.black)
-        )
+        Row(
+            modifier = Modifier.weight(6f),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.copyright_prefix),
+                fontSize = 12.sp,
+                fontFamily = DefaultFont,
+                color = colorResource(id = R.color.black)
+            )
+            Text(
+                text = stringResource(R.string.copyright_year_range, currentYear),
+                fontSize = 12.sp,
+                fontFamily = DefaultFont,
+                color = colorResource(id = R.color.colorAccent)
+            )
+            Text(
+                text = stringResource(R.string.copyright_suffix),
+                fontSize = 12.sp,
+                fontFamily = DefaultFont,
+                color = colorResource(id = R.color.black)
+            )
+        }
         Box(
-            modifier = Modifier.weight(1f).height(1.dp).background(
+            modifier = Modifier.weight(3f).height(1.dp).background(
                 colorResource(id = R.color.colorPrimaryDark)
             )
         )
